@@ -141,7 +141,7 @@ function render() {
   const grid = $('memes'); grid.replaceChildren();
   if (!memes.length) grid.append(el('div', { class: 'empty', textContent: '조건에 맞는 밈이 없습니다.' }));
   for (const m of memes) {
-    const sources = el('div', { class: 'sources' }, ...(m.sources || []).map(safeLink));
+    const sources = el('div', { class: 'sources' }, ...(m.sources || []).map(u => safeLink(u)));
     grid.append(el('article', { class: 'card' },
       el('h3', { textContent: m.name }),
       el('div', { class: 'meta' },
