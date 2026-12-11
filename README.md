@@ -2,8 +2,8 @@
 
 실시간 인터넷 밈을 조사해 기록하는 에이전트입니다. 에이전트는 아래 조사 규칙을 따르고, 결과를 `data/` 폴더에 저장합니다.
 
-**밈 모아보기 사이트: https://yangwansoo.github.io/meme-agent/**
-조사한 밈을 지역·상태별로 걸러 보고, 지난 조사 보고서도 골라 볼 수 있습니다.
+**조사 결과 모아보기: [outputs/outputs.md](outputs/outputs.md)**
+최신 조사의 한국·글로벌 밈, 후보와 출처 주소, 지금까지 기록된 밈, 지난 보고서 목록을 한 파일에서 볼 수 있습니다.
 
 ## 조사 규칙
 
@@ -100,11 +100,19 @@
 
 - 기준을 충족하지 못했지만 다음 조사에서 확인할 밈은 `candidates`에, 제외 대상은 `excluded`에 적습니다.
 
-### 7. 모아보기 사이트
-- 조사 결과는 GitHub Pages 사이트 https://yangwansoo.github.io/meme-agent/ 에서 한눈에 볼 수 있어야 합니다.
-- 사이트는 저장소 루트의 `index.html` 하나로 되어 있고, `data/` 폴더의 `YYYY-MM-DD.json` 파일을 읽어 보여 줍니다. 그래서 JSON을 위 형식대로 저장하고 `main`에 푸시하면 따로 손대지 않아도 1~2분 안에 사이트에 반영됩니다.
-- JSON 파일 이름과 형식(키 이름, 지역·상태 값)을 바꾸면 사이트가 깨지므로, 바꿀 때는 `index.html`도 함께 고칩니다.
-- 조사를 마치고 결과를 알릴 때 사이트 주소를 함께 적습니다.
+### 7. 결과 모아보기 파일 (outputs/outputs.md)
+- 조사 결과는 웹사이트로 만들지 않고, `outputs/outputs.md` 마크다운 파일 하나로 한눈에 볼 수 있게 합니다. GitHub에서 열면 바로 읽힙니다: https://github.com/YANGWANSOO/meme-agent/blob/main/outputs/outputs.md
+- `outputs/outputs.md`에는 다음이 들어갑니다.
+  - 최신 조사 요약과 한눈에 보기 표 (이름, 지역, 유형, 상태, 플랫폼)
+  - 한국 밈과 글로벌 밈 상세 (설명, 기원, 출처 전체 주소)
+  - 후보 목록 (보류 이유, 출처 전체 주소)
+  - 제외한 항목, 조사 메모
+  - 지금까지 기록된 밈 누적표 (처음·마지막 기록, 마지막 상태)
+  - 지난 조사 보고서 링크
+- 이 파일은 `python scripts/build_outputs.py`가 `data/*.json`으로 매번 새로 만듭니다. 손으로 고치지 않습니다.
+- 조사 결과를 `data/`에 저장한 뒤에는 반드시 스크립트를 실행해 `outputs/outputs.md`를 갱신하고, `data/`와 함께 커밋·푸시합니다.
+- JSON 파일 이름이나 형식(키 이름, 지역·상태 값)을 바꾸면 `scripts/build_outputs.py`도 함께 고칩니다.
+- 조사를 마치고 결과를 알릴 때 `outputs/outputs.md` 주소를 함께 적습니다.
 
 ### 8. 조사 주기
 - 기본은 주 1회 조사합니다. 큰 화제가 생기면 수시로 추가 조사합니다.

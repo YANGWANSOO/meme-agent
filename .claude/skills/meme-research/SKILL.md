@@ -5,7 +5,7 @@ description: 실시간 인터넷 밈(한국·글로벌)을 웹에서 조사해 R
 
 # 밈 조사 → 저장 → 푸시
 
-저장소 루트(이 스킬이 있는 `meme-agent` 폴더)에서 작업한다.
+저장소 루트(이 스킬이 있는 `meme-agent` 폴더)에서 작업한다. 결과는 웹사이트가 아니라 `outputs/outputs.md`로 보여 준다.
 
 ## 1. 준비
 1. `git pull --rebase`로 최신 상태를 받는다.
@@ -47,22 +47,25 @@ README의 "1-1. 한국 밈 조사 강화"를 지킨다. 검색과 페이지 확�
 - 후보 표의 출처 칸에는 전체 주소를 그대로 적는다. 예: `<https://www.careet.net/2017>`
 - 출처 문장을 길게 옮기지 말고 요약한다. 이전 날짜 파일은 고치지 않는다.
 
-## 5. 커밋·푸시 (사용자가 미리 허락함, 묻지 않고 진행)
+## 5. outputs/outputs.md 갱신
 ```bash
-git add data/
+python scripts/build_outputs.py
+```
+- `data/*.json` 전체로 `outputs/outputs.md`를 새로 만든다. 이 파일은 손으로 고치지 않는다.
+- 생성된 파일에서 이번 조사 날짜, 한국 밈 섹션, 후보 출처 주소가 제대로 나오는지 훑어본다. "(출처 없음" 문구가 보이면 JSON의 후보 출처를 보완하고 다시 실행한다.
+
+## 6. 커밋·푸시 (사용자가 미리 허락함, 묻지 않고 진행)
+```bash
+git add data/ outputs/
 git commit -m "data: meme report <날짜>" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 git push origin main
 ```
 - 푸시가 거절되면 `git pull --rebase` 후 한 번 더 푸시한다. 그래도 실패하면 멈추고 원인을 보고한다.
-- `--force`는 절대 쓰지 않는다. `data/` 밖 파일은 이 단계에서 커밋하지 않는다.
-
-## 6. 사이트 반영 확인
-- 모아보기 사이트 https://yangwansoo.github.io/meme-agent/ 는 `data/*.json`을 그대로 읽으므로 푸시만 하면 1~2분 뒤 반영된다. 별도 작업은 없다.
-- JSON 키 이름이나 지역·상태 값을 README 형식과 다르게 쓰지 않는다. 형식을 바꿔야 하면 `index.html`도 같이 고친다.
+- `--force`는 절대 쓰지 않는다. `data/`와 `outputs/` 밖 파일은 이 단계에서 커밋하지 않는다.
 
 ## 7. 보고
 사용자에게 알린다:
 - 기록한 밈 수와 이름 (한국/글로벌 나눠서), 상태가 바뀐 밈
 - **후보 전체 목록과 출처 주소**: 후보마다 이름, 보류 이유 한 줄, 출처 전체 URL을 줄마다 적는다. 링크 글자로 숨기지 말고 주소를 그대로 보여 준다.
 - 조사 한계(직접 확인 못 한 플랫폼 등)
-- 모아보기 사이트 주소, GitHub 커밋 링크(`https://github.com/YANGWANSOO/meme-agent/commit/<해시>`)
+- 결과 모아보기 파일 주소(https://github.com/YANGWANSOO/meme-agent/blob/main/outputs/outputs.md), GitHub 커밋 링크(`https://github.com/YANGWANSOO/meme-agent/commit/<해시>`)
