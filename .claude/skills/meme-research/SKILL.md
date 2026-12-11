@@ -42,5 +42,9 @@ git push origin main
 - 푸시가 거절되면 `git pull --rebase` 후 한 번 더 푸시한다. 그래도 실패하면 멈추고 원인을 보고한다.
 - `--force`는 절대 쓰지 않는다. `data/` 밖 파일은 이 단계에서 커밋하지 않는다.
 
-## 6. 보고
-사용자에게 짧게 알린다: 기록한 밈 수와 이름, 상태가 바뀐 밈, 후보 수, 조사 한계(직접 확인 못 한 플랫폼 등), GitHub 커밋 링크(`https://github.com/YANGWANSOO/meme-agent/commit/<해시>`).
+## 6. 사이트 반영 확인
+- 모아보기 사이트 https://yangwansoo.github.io/meme-agent/ 는 `data/*.json`을 그대로 읽으므로 푸시만 하면 1~2분 뒤 반영된다. 별도 작업은 없다.
+- JSON 키 이름이나 지역·상태 값을 README 형식과 다르게 쓰지 않는다. 형식을 바꿔야 하면 `index.html`도 같이 고친다.
+
+## 7. 보고
+사용자에게 짧게 알린다: 기록한 밈 수와 이름, 상태가 바뀐 밈, 후보 수, 조사 한계(직접 확인 못 한 플랫폼 등), 모아보기 사이트 주소, GitHub 커밋 링크(`https://github.com/YANGWANSOO/meme-agent/commit/<해시>`).

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meme-agent · 밈 모아보기</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
+    --accent: #3b5bdb; --chip: #f0f0ec;
+    --new: #2b8a3e; --up: #e8590c; --peak: #c2255c; --down: #868e96; --steady: #1971c2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151517; --card: #1f1f23; --text: #ececf0; --muted: #9a9aa3; --line: #2e2e34; --chip: #2a2a30; --accent: #748ffc; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; }
+  header p { margin: 0; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 24px 0 8px; }
+  select, input { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--text); }
+  input { flex: 1; min-width: 180px; }
+  .stats { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; color: var(--muted); }
+  .status { color: #fff; font-weight: 600; }
+  .s-신규 { background: var(--new); } .s-상승 { background: var(--up); } .s-정점 { background: var(--peak); }
+  .s-하락 { background: var(--down); } .s-지속 { background: var(--steady); }
+  .card p { margin: 0; }
+  details { font-size: 14px; color: var(--muted); }
+  summary { cursor: pointer; }
+  .sources { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+  h2 { font-size: 19px; margin: 40px 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 24px; }
+  .empty { color: var(--muted); padding: 24px 0; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>밈 모아보기</h1>
+    <p>meme-agent가 조사한 실시간 인터넷 밈. 조사 규칙은 <a href="https://github.com/YANGWANSOO/meme-agent#readme">README</a>를 따릅니다.</p>
+  </header>
+
+  <div class="bar">
+    <select id="report" aria-label="조사 보고서"></select>
+    <select id="region" aria-label="지역">
+      <option value="">모든 지역</option><option>한국</option><option>글로벌</option>
+    </select>
+    <select id="status" aria-label="상태">
+      <option value="">모든 상태</option><option>신규</option><option>상승</option><option>정점</option><option>하락</option><option>지속 유행</option>
+    </select>
+    <input id="q" type="search" placeholder="밈 이름, 설명, 플랫폼 검색">
+  </div>
+  <div class="stats" id="stats">불러오는 중…</div>
+  <div class="grid" id="memes"></div>
+
+  <h2>후보 (기준 미충족)</h2>
+  <div id="candidates"></div>
+
+  <h2>제외한 항목</h2>
+  <div id="excluded"></div>
+
+  <p class="note" id="notes"></p>
+  <footer>데이터: <a href="https://github.com/YANGWANSOO/meme-agent/tree/main/data">data/</a> · 새 조사가 푸시되면 자동으로 반영됩니다.</footer>
+</div>
+
+<script>
+const REPO = 'YANGWANSOO/meme-agent';
+const $ = (id) => document.getElementById(id);
+let current = null;
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v; else n[k] = v;
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+
+function safeLink(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    return el('a', { href: u.href, target: '_blank', rel: 'noopener noreferrer', textContent: u.hostname.replace(/^www\./, '') });
+  } catch { return null; }
+}
+
+function statusClass(s) { return 's-' + String(s || '').split(' ')[0]; }
+
+// 보고서 목록: GitHub API로 data/ 폴더의 .json 파일을 찾는다 (최신순).
+async function listReports() {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data?ref=main`);
+  if (!r.ok) throw new Error('보고서 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요. (GitHub API 응답 ' + r.status + ')');
+  const files = (await r.json()).map(f => f.name).filter(n => /^\d{4}-\d{2}-\d{2}(-\d+)?\.json$/.test(n));
+  if (!files.length) throw new Error('아직 조사 결과가 없습니다.');
+  return files.sort(compareReports);
+}
+
+function compareReports(a, b) {
+  const key = (n) => { const m = n.match(/^(\d{4}-\d{2}-\d{2})(?:-(\d+))?/); return [m[1], Number(m[2] || 1)]; };
+  const [da, na] = key(a), [db, nb] = key(b);
+  return da === db ? nb - na : (da < db ? 1 : -1);
+}
+
+async function loadReport(name) {
+  const r = await fetch('data/' + name, { cache: 'no-store' });
+  if (!r.ok) throw new Error(name + '을(를) 불러오지 못했습니다.');
+  current = await r.json();
+  render();
+}
+
+function render() {
+  const d = current; if (!d) return;
+  const region = $('region').value, status = $('status').value, q = $('q').value.trim().toLowerCase();
+  const memes = (d.memes || []).filter(m =>
+    (!region || m.region === region) &&
+    (!status || m.status === status) &&
+    (!q || [m.name, m.description, m.type, (m.platforms || []).join(' ')].join(' ').toLowerCase().includes(q)));
+
+  const all = d.memes || [];
+  const count = (k, v) => all.filter(m => m[k] === v).length;
+  $('stats').textContent = `${d.date} 조사 · 기록 ${all.length}건 (한국 ${count('region', '한국')} · 글로벌 ${count('region', '글로벌')}) · 후보 ${(d.candidates || []).length}건` +
+    (memes.length !== all.length ? ` · 필터 결과 ${memes.length}건` : '');
+
+  const grid = $('memes'); grid.replaceChildren();
+  if (!memes.length) grid.append(el('div', { class: 'empty', textContent: '조건에 맞는 밈이 없습니다.' }));
+  for (const m of memes) {
+    const sources = el('div', { class: 'sources' }, ...(m.sources || []).map(safeLink));
+    grid.append(el('article', { class: 'card' },
+      el('h3', { textContent: m.name }),
+      el('div', { class: 'meta' },
+        el('span', { class: 'chip status ' + statusClass(m.status), textContent: m.status || '상태 미상' }),
+        el('span', { class: 'chip', textContent: m.region }),
+        el('span', { class: 'chip', textContent: m.type }),
+        ...(m.platforms || []).map(p => el('span', { class: 'chip', textContent: p }))),
+      el('p', { textContent: m.description }),
+      el('details', {}, el('summary', { textContent: '기원' }), el('p', { textContent: m.origin || '확인 안 됨' })),
+      sources));
+  }
+
+  const table = (rows, cols) => {
+    if (!rows || !rows.length) return el('div', { class: 'empty', textContent: '없음' });
+    const t = el('table', {}, el('tr', {}, ...cols.map(c => el('th', { textContent: c[0] }))));
+    for (const r of rows) t.append(el('tr', {}, ...cols.map(c => {
+      if (c[1] === 'sources') return el('td', {}, el('div', { class: 'sources' }, ...(r.sources || []).map(safeLink)));
+      return el('td', { textContent: r[c[1]] || '' });
+    })));
+    return t;
+  };
+  $('candidates').replaceChildren(table(d.candidates, [['이름', 'name'], ['지역', 'region'], ['보류 이유', 'reason'], ['출처', 'sources']]));
+  $('excluded').replaceChildren(table(d.excluded, [['이름', 'name'], ['이유', 'reason']]));
+  $('notes').textContent = d.notes ? '조사 메모: ' + d.notes : '';
+}
+
+(async () => {
+  try {
+    const reports = await listReports();
+    const sel = $('report');
+    for (const n of reports) sel.append(el('option', { value: n, textContent: n.replace('.json', '') + (n === reports[0] ? ' (최신)' : '') }));
+    sel.onchange = () => loadReport(sel.value).catch(e => $('stats').textContent = e.message);
+    for (const id of ['region', 'status']) $(id).onchange = render;
+    $('q').oninput = render;
+    await loadReport(reports[0]);
+  } catch (e) {
+    $('stats').textContent = e.message;
+  }
+})();
+</script>
+</body>
+</html>
