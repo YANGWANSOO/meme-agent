@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-11",
+  "memes": [
+    {
+      "name": "Huss Huss Huss (In This Town Everybody Goes Out Partying Except Me)",
+      "region": "글로벌",
+      "type": "영상, 음악/사운드",
+      "origin": "TikTok 사용자 @larpniverse의 Roblox 애니메이션 영상. 2026년 11월에 확산. 정확한 게시일은 출처마다 달라 확인 안 됨 (한 블로그는 2026-11-13로 적음).",
+      "description": "모두가 파티에 나간 동안 혼자 농구 연습을 하며 '헉헉(huss huss)' 숨소리를 내는 Roblox 캐릭터 영상. 이 사운드로 립싱크, 편집 영상, 남들이 놀 때 혼자 무언가를 연습하는 상황극이 만들어진다. 'huss'는 숨찬 소리를 흉내 낸 말로, 기존 'While They Are Out Partying' 포맷과 이어진다.",
+      "platforms": ["TikTok", "Instagram Reels"],
+      "status": "상승",
+      "sources": [
+        "https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
+        "https://knowyourmeme.com/editorials/what-does-huss-mean-the-viral-slang-term-and-in-this-town-everybody-goes-out-partying-memes-explained",
+        "https://routenote.com/radar/what-is-the-huss-huss-huss-tiktok-song-the-in-this-town-meme-explained/",
+        "https://socialbee.com/blog/trending-instagram-memes-this-week/"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Wearing vs Styling Outfit",
+      "region": "글로벌",
+      "reason": "TikTok 예시 영상 조회수 7,420만 회(12/10 기준)라는 자료가 있으나 출처가 트렌드 집계 사이트 1곳뿐",
+      "sources": ["https://virlo.ai/trending/memes"]
+    },
+    {
+      "name": "Mariah Carey 'It's Time' 연말 공개 / 'A Random Day In...' 연말 회고",
+      "region": "글로벌",
+      "reason": "12월 TikTok 강세 포맷으로 소개됐으나 출처 1곳. Mariah Carey 포맷은 매년 반복되는 시즌 밈",
+      "sources": ["https://sosial.app/resources/trending-tiktok-memes-december-2026"]
+    },
+    {
+      "name": "Ahh Almost Almost (Jynxzi)",
+      "region": "글로벌",
+      "reason": "Know Your Meme 트렌딩 피드에 12/4 해설이 있다는 검색 요약이 있었으나 별도 검색에서 문구를 확인하지 못함",
+      "sources": ["https://knowyourmeme.com/newsfeed/trending"]
+    },
+    {
+      "name": "고맙투우사 챌린지 / 누가 돌아왔게 / 딸깍",
+      "region": "한국",
+      "reason": "2026년 유행 밈 정리 글에 나오지만 12월 현재 유행 중인지, 어느 출처가 어느 밈을 다뤘는지 분리해 확인하지 못함",
+      "sources": [
+        "https://letter.wepick.kr/post/23942",
+        "https://www.careet.net/2017",
+        "https://filmora.wondershare.kr/useful-information/latest-meme-trends.html"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "두바이 쫀득쿠키(두쫀쿠), 난 오늘 네가 킹받으면 좋겠어",
+      "reason": "확산 시기가 2025년 12월~2026년 1월로 조사 기간(최근 7일) 밖이며 현재 유행 근거 없음"
+    },
+    {
+      "name": "Gautam Gambhir 크리켓 밈",
+      "reason": "인도 지역 밈으로 조사 범위(한국/글로벌 영어권) 밖"
+    }
+  ],
+  "notes": "이번 조사는 웹 검색만 사용했고 플랫폼(TikTok, X, 커뮤니티)을 직접 열람하지 않았다. 한국 밈은 2026년 12월 기준 자료가 부족해 확정 항목이 없다."
+}
