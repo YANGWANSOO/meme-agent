@@ -7,6 +7,7 @@
 - 밈 조사 요청("밈 조사해줘", "이번 주 밈 업데이트", 예약 실행 등)은 `meme-research` 스킬(`.claude/skills/meme-research/SKILL.md`)로 처리합니다.
 - 조사 결과는 `data/YYYY-MM-DD.md`와 `data/YYYY-MM-DD.json` 두 파일로 저장합니다. 같은 날 두 번째 조사는 `-2`, `-3`을 붙이고 기존 파일을 덮어쓰지 않습니다.
 - 이전 조사 파일은 수정하지 않습니다. 상태 변화(상승 → 정점 등)는 새 파일에 기록합니다.
+- 기록하는 밈은 최근 7일 안의 `published_date`와 날짜가 보이는 1차 출처가 있어야 합니다(README 4-1). 열지 못한 사이트는 "확인 못 함"으로 남기고 대체 출처를 씁니다(README 4-2). `scripts/build_outputs.py` 검증에 실패하면 커밋하지 않고, 검증 규칙을 느슨하게 바꿔 통과시키지 않습니다.
 - 결과는 웹사이트로 만들지 않고 `outputs/outputs.md`로 보여 줍니다. 조사 후 `python scripts/build_outputs.py`로 이 파일을 다시 만들고(손으로 고치지 않음), 보고할 때 이 파일 주소를 알립니다. JSON 형식을 바꾸면 스크립트도 같이 고칩니다.
 
 ## 자동 커밋·푸시

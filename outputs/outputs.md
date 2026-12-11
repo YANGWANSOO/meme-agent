@@ -6,23 +6,23 @@
 
 ## 한눈에 보기
 
-| 이름 | 지역 | 유형 | 상태 | 플랫폼 |
-|---|---|---|---|---|
-| 1순채 / 이삭토스트 1인칭 알바생 (이순채) | 한국 | 영상, 문구 | 상승 | YouTube, 커뮤니티(디시인사이드), 커뮤니티(인스티즈), 뉴스 |
-| 줴줴이야 | 한국 | 문구, 챌린지 | 신규 | Instagram, YouTube Shorts, 뉴스 |
-| 난 여기서 이런 선택을 해버려 | 한국 | 문구, 영상 | 상승 | YouTube, Threads, 커뮤니티(에펨코리아), 커뮤니티(루리웹) |
-| 꿈꾸던 어른이 되었나요? (머무르) | 한국 | 음악/사운드, 문구 | 지속 유행 | Instagram Reels, YouTube Shorts, 뉴스 |
-| 오늘 밤 바나나 54000개를 먹을 거야 | 한국 | 문구, 이미지 | 지속 유행 | X, YouTube, 방송 자막 |
-| 곶감 챌린지 (미안 이제 곶감) | 한국 | 챌린지, 문구 | 지속 유행 | YouTube Shorts, TikTok, 커뮤니티(에펨코리아) |
-| Huss Huss Huss (In This Town Everybody Goes Out Partying Except Me) | 글로벌 | 영상, 음악/사운드 | 정점 | TikTok, Instagram Reels, X |
-| Spotify Wrapped 2026 'Audio Twin' 밈 | 글로벌 | 이미지, 문구 | 정점 | X, Instagram, TikTok |
-| Ahh Almost Almost (Jynxzi) | 글로벌 | 음악/사운드, 문구 | 상승 | Twitch, TikTok, YouTube Shorts |
-| Boruto Crying (보루토 오열) 재유행 | 글로벌 | 영상, 이미지 | 상승 | TikTok, X, Reddit |
-| Pleccative Numbers (세 번째 종류의 수) | 글로벌 | 이미지, 문구 | 상승 | X, Reddit, Discord |
-| Chicago Bears 'Yuri Era' | 글로벌 | 문구, 이미지 | 상승 | X, Instagram |
-| Wearing vs Styling Outfit | 글로벌 | 영상, 챌린지 | 하락 | TikTok, YouTube, Instagram Reels |
-| He Wanna Pay Full Price (SNL 'Bubu Mobile') | 글로벌 | 음악/사운드, 영상 | 정점 | TikTok, Instagram Reels, YouTube |
-| Panem Today, Panem Tomorrow, Panem Forever | 글로벌 | 음악/사운드, 영상 | 상승 | TikTok, Instagram Reels |
+| 이름 | 지역 | 유형 | 상태 | 게시일 | 플랫폼 |
+|---|---|---|---|---|---|
+| 1순채 / 이삭토스트 1인칭 알바생 (이순채) | 한국 | 영상, 문구 | 상승 | - | YouTube, 커뮤니티(디시인사이드), 커뮤니티(인스티즈), 뉴스 |
+| 줴줴이야 | 한국 | 문구, 챌린지 | 신규 | - | Instagram, YouTube Shorts, 뉴스 |
+| 난 여기서 이런 선택을 해버려 | 한국 | 문구, 영상 | 상승 | - | YouTube, Threads, 커뮤니티(에펨코리아), 커뮤니티(루리웹) |
+| 꿈꾸던 어른이 되었나요? (머무르) | 한국 | 음악/사운드, 문구 | 지속 유행 | - | Instagram Reels, YouTube Shorts, 뉴스 |
+| 오늘 밤 바나나 54000개를 먹을 거야 | 한국 | 문구, 이미지 | 지속 유행 | - | X, YouTube, 방송 자막 |
+| 곶감 챌린지 (미안 이제 곶감) | 한국 | 챌린지, 문구 | 지속 유행 | - | YouTube Shorts, TikTok, 커뮤니티(에펨코리아) |
+| Huss Huss Huss (In This Town Everybody Goes Out Partying Except Me) | 글로벌 | 영상, 음악/사운드 | 정점 | - | TikTok, Instagram Reels, X |
+| Spotify Wrapped 2026 'Audio Twin' 밈 | 글로벌 | 이미지, 문구 | 정점 | - | X, Instagram, TikTok |
+| Ahh Almost Almost (Jynxzi) | 글로벌 | 음악/사운드, 문구 | 상승 | - | Twitch, TikTok, YouTube Shorts |
+| Boruto Crying (보루토 오열) 재유행 | 글로벌 | 영상, 이미지 | 상승 | - | TikTok, X, Reddit |
+| Pleccative Numbers (세 번째 종류의 수) | 글로벌 | 이미지, 문구 | 상승 | - | X, Reddit, Discord |
+| Chicago Bears 'Yuri Era' | 글로벌 | 문구, 이미지 | 상승 | - | X, Instagram |
+| Wearing vs Styling Outfit | 글로벌 | 영상, 챌린지 | 하락 | - | TikTok, YouTube, Instagram Reels |
+| He Wanna Pay Full Price (SNL 'Bubu Mobile') | 글로벌 | 음악/사운드, 영상 | 정점 | - | TikTok, Instagram Reels, YouTube |
+| Panem Today, Panem Tomorrow, Panem Forever | 글로벌 | 음악/사운드, 영상 | 상승 | - | TikTok, Instagram Reels |
 
 ## 한국 밈 (6건)
 
